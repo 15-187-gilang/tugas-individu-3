@@ -1,0 +1,7 @@
+pyramid==2.0.2
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+transformers==4.35.2
+google-generativeai==0.3.0
+python-dotenv==1.0.0
+waitress==2.1.2

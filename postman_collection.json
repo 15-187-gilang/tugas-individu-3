@@ -1,0 +1,208 @@
+{
+  "info": {
+    "_postman_id": "product-review-analyzer-2024",
+    "name": "Product Review Analyzer API",
+    "description": "API untuk menganalisis review produk dengan sentiment analysis dan ekstraksi key points - Updated for 127.0.0.1:6543",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Analyze Review - Positive",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"review_text\": \"Produk ini sangat bagus dan berkualitas tinggi! Saya sangat puas dengan pembelian ini. Pengiriman cepat dan packaging rapi.\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:6543/api/analyze-review",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "6543",
+          "path": ["api", "analyze-review"]
+        },
+        "description": "Test analyze review dengan teks POSITIF"
+      },
+      "response": []
+    },
+    {
+      "name": "2. Analyze Review - Negative",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"review_text\": \"Produk ini sangat mengecewakan! Kualitasnya buruk dan tidak sesuai dengan gambar. Saya sangat kecewa dengan pembelian ini.\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:6543/api/analyze-review",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "6543",
+          "path": ["api", "analyze-review"]
+        },
+        "description": "Test analyze review dengan teks NEGATIF"
+      },
+      "response": []
+    },
+    {
+      "name": "3. Analyze Review - Neutral",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"review_text\": \"Produk ini adalah pilihan yang baik untuk harga yang ditawarkan. Memiliki fitur standar dan bekerja seperti yang diharapkan.\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:6543/api/analyze-review",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "6543",
+          "path": ["api", "analyze-review"]
+        },
+        "description": "Test analyze review dengan teks NETRAL"
+      },
+      "response": []
+    },
+    {
+      "name": "4. Get All Reviews",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:6543/api/reviews",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "6543",
+          "path": ["api", "reviews"]
+        },
+        "description": "Mendapatkan semua review yang telah dianalisis"
+      },
+      "response": []
+    },
+    {
+      "name": "5. Analyze Review - Short Text",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"review_text\": \"Produk bagus!\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:6543/api/analyze-review",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "6543",
+          "path": ["api", "analyze-review"]
+        },
+        "description": "Test dengan teks PENDEK"
+      },
+      "response": []
+    },
+    {
+      "name": "6. Analyze Review - Long Text",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"review_text\": \"Saya telah menggunakan produk ini selama tiga bulan terakhir dan saya sangat terkesan dengan kualitasnya. Desainnya modern dan elegan, sangat cocok dengan dekorasi rumah saya. Fungsinya berfungsi dengan sempurna dan sangat user-friendly. Harganya sedikit mahal, tetapi kualitas yang diberikan sebanding dengan harga yang dibayarkan. Saya merekomendasikan produk ini kepada siapa saja yang mencari produk berkualitas tinggi.\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:6543/api/analyze-review",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "6543",
+          "path": ["api", "analyze-review"]
+        },
+        "description": "Test dengan teks PANJANG"
+      },
+      "response": []
+    },
+    {
+      "name": "7. Analyze Review - Mixed Sentiment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"review_text\": \"Produk ini memiliki beberapa kelebihan namun juga kekurangan. Kualitas cukup bagus dan harganya terjangkau, tetapi pengiriman sangat lambat. Packaging bagus tapi produk datang dengan penyok kecil.\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:6543/api/analyze-review",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "6543",
+          "path": ["api", "analyze-review"]
+        },
+        "description": "Test dengan sentimen CAMPURAN (positif dan negatif)"
+      },
+      "response": []
+    },
+    {
+      "name": "8. Error Test - Empty Text",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"review_text\": \"\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:6543/api/analyze-review",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "6543",
+          "path": ["api", "analyze-review"]
+        },
+        "description": "Test error handling - teks KOSONG (expected: HTTP 400)"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:6543",
+      "type": "string"
+    }
+  ]
+}
